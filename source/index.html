@@ -1,0 +1,351 @@
+---
+layout: false
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShippingYan | 个人空间</title>
+  <meta name="description" content="ShippingYan 的个人空间：学习笔记、技术分享、日常随笔与摄影记录。" />
+  <link rel="alternate" type="application/atom+xml" title="博客 RSS" href="/blog/atom.xml" />
+  <style>
+    :root {
+      --bg: #eef4ec;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --ink: #2b3730;
+      --ink-dim: #5f7065;
+      --ink-faint: #8b9a90;
+      --primary: #46825c;
+      --primary-deep: #356847;
+      --primary-soft: #e4f0e5;
+      --leaf: #8fbf9f;
+      --line: rgba(70, 110, 84, 0.14);
+      --line-strong: rgba(70, 110, 84, 0.28);
+      --shadow: 0 14px 38px rgba(53, 104, 71, 0.13);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+      color: var(--ink);
+      line-height: 1.8;
+      min-height: 100vh;
+      background-color: #e9f1f0;
+      background-image: url(/images/bg.jpg);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    .wrap { width: min(1280px, 92%); margin: 0 auto; }
+
+    /* ---------- 顶部 ---------- */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0;
+    }
+    .brand { font-weight: 600; letter-spacing: 1px; color: var(--ink); text-decoration: none; }
+    .topbar nav a {
+      color: var(--ink-dim); text-decoration: none; font-size: 14px; margin-left: 22px;
+    }
+    .topbar nav a:hover { color: var(--primary-deep); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 48px;
+      align-items: center; padding: 64px 0 48px;
+    }
+    .eyebrow {
+      display: inline-block; color: var(--primary-deep); background: var(--primary-soft);
+      padding: 7px 16px; border-radius: 999px; font-size: 13px; letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+    .hero h1 { font-size: 44px; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; }
+    .hero .tagline { font-size: 19px; color: var(--ink); margin-bottom: 18px; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.7); }
+    .hero p.bio { color: var(--ink); max-width: 540px; margin-bottom: 30px; font-size: 15px; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75); }
+    .role-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .role-tags span {
+      background: var(--surface); backdrop-filter: blur(8px);
+      border: 1px solid var(--line); color: var(--primary-deep);
+      padding: 7px 15px; border-radius: 999px; font-size: 13px;
+    }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; text-decoration: none; font-size: 15px; padding: 12px 28px;
+      border-radius: 12px; transition: all .15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-deep); }
+    .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface); backdrop-filter: blur(8px); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary-deep); }
+
+    .hero-card {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 38px 32px; text-align: center;
+    }
+    .avatar {
+      width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 18px;
+      background: var(--primary-soft); color: var(--primary-deep);
+      font-size: 34px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-card h3 { font-size: 19px; margin-bottom: 6px; }
+    .hero-card .sub { color: var(--ink-faint); font-size: 13px; }
+    .chips { margin-top: 22px; display: grid; gap: 12px; }
+    .chip {
+      display: flex; justify-content: space-between; gap: 10px; font-size: 13px;
+      background: rgba(255,255,255,0.6); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+    }
+    .chip b { color: var(--ink-dim); font-weight: 500; }
+    .chip span { color: var(--ink); }
+
+    /* ---------- 区块 ---------- */
+    section.block { padding: 38px 0; }
+    .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+    .sec-head { text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75); }
+    .sec-no {
+      font-family: ui-monospace, Consolas, monospace; color: var(--primary-deep);
+      font-size: 14px; letter-spacing: 1px;
+    }
+    .sec-title { font-size: 23px; font-weight: 600; color: var(--ink); }
+    .sec-meta { color: var(--ink-dim); font-size: 13px; font-family: ui-monospace, Consolas, monospace; }
+
+    .panel {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 34px 36px; box-shadow: var(--shadow);
+    }
+    .panel h3 { font-size: 18px; margin-bottom: 12px; }
+    .panel p { color: var(--ink-dim); margin-bottom: 10px; }
+
+    .tag-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .tag-group {
+      background: var(--surface); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px;
+    }
+    .tag-group h4 { font-size: 14px; color: var(--ink-faint); margin-bottom: 14px; font-weight: 500; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag-list span {
+      background: var(--primary-soft); color: var(--primary-deep);
+      padding: 7px 13px; border-radius: 10px; font-size: 13px;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; text-decoration: none; color: var(--ink); transition: all .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--leaf); }
+    .card .icon { font-size: 24px; margin-bottom: 12px; }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { color: var(--ink-dim); font-size: 14px; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .contact-grid a {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 22px; text-decoration: none; color: var(--ink); font-size: 14px;
+    }
+    .contact-grid a:hover { border-color: var(--primary); }
+    .contact-grid .k { color: var(--ink-faint); font-size: 13px; }
+
+    footer {
+      text-align: center; color: var(--ink-dim); font-size: 13px; padding: 40px 0 28px;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+
+    @media (min-width: 1280px) {
+      .wrap { width: min(1280px, 94%); }
+    }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; }
+      .tag-groups, .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: 92%; }
+      .hero { padding-top: 30px; }
+      .hero h1 { font-size: 30px; }
+      .tag-groups, .cards, .contact-grid { grid-template-columns: 1fr; }
+      .panel { padding: 26px 22px; }
+      .topbar nav a { margin-left: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">ShippingYan</a>
+      <nav>
+        <a href="/blog/">博客</a>
+        <a href="/about/">关于</a>
+        <a href="/gallery/">摄影</a>
+        <a href="/blog/atom.xml">RSS</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">NOTES · CODE · LIFE · PHOTO</span>
+        <h1>你好，我是 ShippingYan</h1>
+        <p class="tagline">记录学习、生活与代码</p>
+        <p class="bio">
+          这里是我的个人主页。下方博客收录课程笔记、技术分享、日常随笔与摄影片段，
+          把日常的积累慢慢整理成可以回看的记录。
+        </p>
+        <div class="role-tags">
+          <span>学习笔记</span>
+          <span>技术分享</span>
+          <span>日常随笔</span>
+          <span>摄影记录</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/blog/">进入博客 →</a>
+          <a class="btn btn-ghost" href="/about/">关于我</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">SY</div>
+        <h3>ShippingYan</h3>
+        <p class="sub">越努力，越幸运</p>
+        <div class="chips">
+          <div class="chip"><b>方向</b><span>数学 · 计算机 · 编程</span></div>
+          <div class="chip"><b>记录</b><span>笔记 · 随笔 · 摄影</span></div>
+          <div class="chip"><b>状态</b><span>持续更新中</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 01 关于我 -->
+    <section class="block" id="profile">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 class="sec-title">关于我</h2>
+        <span class="sec-meta">// BIO</span>
+      </div>
+      <div class="panel">
+        <h3>在学习与实践中，留下清晰的痕迹</h3>
+        <p>
+          我主要整理课程学习笔记与编程实践，也会记录生活中的随想与随手拍。
+          这里的内容按分类与标签归档，方便以后回溯，也希望能给同样在学习的人一点参考。
+        </p>
+        <p>
+          后续会逐步补充真实的个人介绍、擅长方向与联系方式，当前页面为占位内容。
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 兴趣与方向 -->
+    <section class="block" id="interests">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 class="sec-title">兴趣与方向</h2>
+        <span class="sec-meta">// TAGS</span>
+      </div>
+      <div class="tag-groups">
+        <div class="tag-group">
+          <h4>学习笔记</h4>
+          <div class="tag-list">
+            <span>数学基础</span><span>计算机基础</span><span>概念整理</span>
+          </div>
+        </div>
+        <div class="tag-group">
+          <h4>技术分享</h4>
+          <div class="tag-list">
+            <span>编程实践</span><span>工具使用</span><span>代码笔记</span>
+          </div>
+        </div>
+        <div class="tag-group">
+          <h4>生活与摄影</h4>
+          <div class="tag-list">
+            <span>日常随笔</span><span>随手拍</span><span>旅行记录</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 内容归档 -->
+    <section class="block" id="archive">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 class="sec-title">内容归档</h2>
+        <span class="sec-meta">// ARCHIVE</span>
+      </div>
+      <div class="cards">
+        <a class="card" href="/blog/">
+          <div class="icon">📝</div>
+          <h3>博客文章</h3>
+          <p>按时间浏览全部最新文章。</p>
+        </a>
+        <a class="card" href="/categories/">
+          <div class="icon">🗂️</div>
+          <h3>内容分类</h3>
+          <p>随笔、笔记、技术、摄影分栏整理。</p>
+        </a>
+        <a class="card" href="/archives/">
+          <div class="icon">🗓️</div>
+          <h3>历史归档</h3>
+          <p>按年月回看所有历史记录。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 04 摄影集 -->
+    <section class="block" id="gallery">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2 class="sec-title">摄影集</h2>
+        <span class="sec-meta">// LENS</span>
+      </div>
+      <div class="panel">
+        <h3>用镜头记录日常与风景</h3>
+        <p>
+          摄影集页面后续会放置照片墙，收录旅行、日常与随手拍作品。
+          当前为占位入口，可先进入相册页查看结构。
+        </p>
+        <div class="actions" style="margin-top:16px;">
+          <a class="btn btn-ghost" href="/gallery/">进入相册 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 联系方式 -->
+    <section class="block" id="contact">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2 class="sec-title">联系方式</h2>
+        <span class="sec-meta">// CONTACT</span>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:shippingyan@gmail.com">
+          <span class="k">邮箱</span>
+          <span>shippingyan@gmail.com</span>
+        </a>
+        <a href="https://github.com/ShippingYan">
+          <span class="k">GitHub</span>
+          <span>github.com/ShippingYan</span>
+        </a>
+        <a href="/blog/atom.xml">
+          <span class="k">RSS 订阅</span>
+          <span>/blog/atom.xml</span>
+        </a>
+        <a href="/about/">
+          <span class="k">更多</span>
+          <span>关于我页面</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 ShippingYan · 越努力，越幸运 · <a href="/blog/">博客</a>
+  </footer>
+</body>
+</html>
