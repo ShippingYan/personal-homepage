@@ -52,7 +52,7 @@ hexo new "文章标题"   # 新建一篇文章
 - GitHub 仓库：https://github.com/ShippingYan/personal-homepage（分支 `main`）
 - Vercel 项目：`personal-homepage`；构建命令 `npm run build`（hexo generate），输出目录 `public`
 - 正式域名：https://shippingyan.com （www 同名可访问）；临时地址：https://personal-homepage-lake-kappa.vercel.app
-- 本地重新部署：`vercel --prod`（需先 `vercel login`）
+- Git 自动部署已连通：`ShippingYan/personal-homepage`（main）已连接 Vercel 项目，每次 push 到 main 自动触发生产构建；本地手动部署可执行 `vercel --prod`（需先 `vercel login`）
 
 ### 阿里云万网 DNS 解析对照（shippingyan.com）
 
@@ -63,7 +63,7 @@ hexo new "文章标题"   # 新建一篇文章
 | CNAME | `www` | 0d2664e796eeb0c9.vercel-dns-017.com. |
 
 > 若已有停放用的 `@` A 记录或 `www` 记录，先删除再添加；解析生效后 Vercel 自动签发 HTTPS 证书。
-> GitHub 仓库与 Vercel 的自动部署联动可在 Vercel 项目面板的 Git 里再次连接（需授权 Vercel GitHub App）。
+> GitHub 仓库与 Vercel 已在项目面板 Git 中连通，push main 即自动部署。
 
 ## 六、已启用功能
 
