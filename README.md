@@ -51,7 +51,7 @@ hexo new "文章标题"   # 新建一篇文章
 
 - GitHub 仓库：https://github.com/ShippingYan/personal-homepage（分支 `main`）
 - Vercel 项目：`personal-homepage`；构建命令 `npm run build`（hexo generate），输出目录 `public`
-- 生产临时地址：https://personal-homepage-lake-kappa.vercel.app
+- 正式域名：https://shippingyan.com （www 同名可访问）；临时地址：https://personal-homepage-lake-kappa.vercel.app
 - 本地重新部署：`vercel --prod`（需先 `vercel login`）
 
 ### 阿里云万网 DNS 解析对照（shippingyan.com）
