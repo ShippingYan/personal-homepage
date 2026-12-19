@@ -40,21 +40,30 @@ hexo clean       # 清除缓存与 public/
 hexo new "文章标题"   # 新建一篇文章
 ```
 
-## 四、上线前需要替换的占位信息
+## 四、站点信息（已配置）
 
-1. `_config.yml` 中 `url`：改为你的博客子域名，如 `https://blog.example.com`；
-2. 站点 `title / subtitle / author / description`：改为真实名称与简介；
-3. `_config.next.yml` 中 `social`：GitHub、邮箱改为真实链接；
-4. `source/about/index.md`：替换个人介绍；
-5. `source/index.html`：主页头像字、简介、标签、联系方式按需修改；
-6. 文章 `source/_posts/hello-world.md` 为示例，正式发布前删除或替换。
+- 站名：ShippingYan 的空间；署名/作者：ShippingYan
+- 域名：https://shippingyan.com（根域为主页，博客在 `/blog/` 子路径）
+- 邮箱：shippingyan@gmail.com；GitHub：https://github.com/ShippingYan
+- 示例文章 `source/_posts/hello-world.md` 正式发布前可删除或替换。
 
-## 五、部署思路（Vercel）
+## 五、部署（GitHub + Vercel）
 
-1. 将本工程推送到 GitHub 仓库；
-2. Vercel 导入仓库，构建命令 `hexo generate`，输出目录 `public`；
-3. 绑定域名：根域名指向主页，博客通过子路径 `/blog/` 访问；
-4. 阿里云 DNS 按后续对照表添加解析记录。
+- GitHub 仓库：https://github.com/ShippingYan/personal-homepage（分支 `main`）
+- Vercel 项目：`personal-homepage`；构建命令 `npm run build`（hexo generate），输出目录 `public`
+- 生产临时地址：https://personal-homepage-lake-kappa.vercel.app
+- 本地重新部署：`vercel --prod`（需先 `vercel login`）
+
+### 阿里云万网 DNS 解析对照（shippingyan.com）
+
+| 记录类型 | 主机记录 | 记录值 |
+| --- | --- | --- |
+| A | `@` | 216.198.79.1 |
+| A | `@` | 64.29.17.1 |
+| CNAME | `www` | 0d2664e796eeb0c9.vercel-dns-017.com. |
+
+> 若已有停放用的 `@` A 记录或 `www` 记录，先删除再添加；解析生效后 Vercel 自动签发 HTTPS 证书。
+> GitHub 仓库与 Vercel 的自动部署联动可在 Vercel 项目面板的 Git 里再次连接（需授权 Vercel GitHub App）。
 
 ## 六、已启用功能
 
