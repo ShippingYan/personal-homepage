@@ -7,7 +7,7 @@ layout: false
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShippingYan | 个人空间</title>
-  <meta name="description" content="ShippingYan 的个人空间：学习笔记、技术分享、日常随笔与摄影记录。" />
+  <meta name="description" content="ShippingYan 的个人空间：国际课程双语教学、数据与 AI 项目，以及为课堂做的工具。" />
   <link rel="alternate" type="application/atom+xml" title="博客 RSS" href="/blog/atom.xml" />
   <style>
     :root {
@@ -66,7 +66,7 @@ layout: false
     }
     .hero h1 { font-size: 44px; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; }
     .hero .tagline { font-size: 19px; color: var(--ink); margin-bottom: 18px; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.7); }
-    .hero p.bio { color: var(--ink); max-width: 540px; margin-bottom: 30px; font-size: 15px; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75); }
+    .hero p.bio { color: var(--ink); max-width: 560px; margin-bottom: 30px; font-size: 15px; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75); }
     .role-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
     .role-tags span {
       background: var(--surface); backdrop-filter: blur(8px);
@@ -99,9 +99,10 @@ layout: false
     .chip {
       display: flex; justify-content: space-between; gap: 10px; font-size: 13px;
       background: rgba(255,255,255,0.6); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+      text-align: left;
     }
-    .chip b { color: var(--ink-dim); font-weight: 500; }
-    .chip span { color: var(--ink); }
+    .chip b { color: var(--ink-dim); font-weight: 500; white-space: nowrap; }
+    .chip span { color: var(--ink); text-align: right; }
 
     /* ---------- 区块 ---------- */
     section.block { padding: 38px 0; }
@@ -121,6 +122,71 @@ layout: false
     }
     .panel h3 { font-size: 18px; margin-bottom: 12px; }
     .panel p { color: var(--ink-dim); margin-bottom: 10px; }
+    .panel p:last-child { margin-bottom: 0; }
+
+    /* ---------- 经历时间轴 ---------- */
+    .timeline { position: relative; padding-left: 8px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 165px; top: 10px; bottom: 46px;
+      width: 2px; background: linear-gradient(to bottom, var(--leaf), rgba(143, 191, 159, 0.15));
+    }
+    .tl-item { display: grid; grid-template-columns: 150px 1fr; gap: 44px; margin-bottom: 22px; }
+    .tl-date {
+      font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--primary-deep);
+      text-align: right; padding-top: 20px; letter-spacing: .5px;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
+    }
+    .tl-body {
+      position: relative;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 26px; box-shadow: 0 8px 26px rgba(53, 104, 71, 0.08);
+      transition: all .15s ease;
+    }
+    .tl-body:hover { border-color: var(--leaf); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .tl-body::before {
+      content: ""; position: absolute; left: -50px; top: 26px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--primary); border: 3px solid #eef4ec;
+    }
+    .tl-org { font-size: 13px; color: var(--ink-faint); margin-bottom: 2px; }
+    .tl-role { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .tl-body ul { list-style: none; }
+    .tl-body li {
+      position: relative; padding-left: 16px; font-size: 14px; color: var(--ink-dim); margin-bottom: 6px;
+    }
+    .tl-body li::before {
+      content: ""; position: absolute; left: 0; top: 11px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--leaf);
+    }
+    .tl-body li:last-child { margin-bottom: 0; }
+
+    .sub-title {
+      font-size: 15px; font-weight: 600; color: var(--primary-deep);
+      margin: 30px 0 14px; padding-left: 12px; border-left: 3px solid var(--leaf);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
+    }
+    .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .mini {
+      background: var(--surface); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px;
+    }
+    .mini h4 { font-size: 15px; margin-bottom: 8px; }
+    .mini .m-date { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--ink-faint); margin-bottom: 8px; }
+    .mini p { font-size: 13.5px; color: var(--ink-dim); }
+
+    /* ---------- 作品卡 ---------- */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; text-decoration: none; color: var(--ink); transition: all .15s ease;
+    }
+    a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--leaf); }
+    .card .icon { font-size: 22px; margin-bottom: 12px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--ink-dim); font-size: 14px; }
+    .card .note { display: block; margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); }
 
     .tag-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .tag-group {
@@ -133,17 +199,6 @@ layout: false
       background: var(--primary-soft); color: var(--primary-deep);
       padding: 7px 13px; border-radius: 10px; font-size: 13px;
     }
-
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      background: var(--surface); backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 28px; text-decoration: none; color: var(--ink); transition: all .15s ease;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--leaf); }
-    .card .icon { font-size: 24px; margin-bottom: 12px; }
-    .card h3 { font-size: 17px; margin-bottom: 6px; }
-    .card p { color: var(--ink-dim); font-size: 14px; }
 
     .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .contact-grid a {
@@ -166,15 +221,23 @@ layout: false
     }
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; gap: 32px; }
-      .tag-groups, .cards { grid-template-columns: 1fr 1fr; }
+      .tag-groups, .cards, .mini-grid { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 108px; }
+      .tl-item { grid-template-columns: 94px 1fr; gap: 30px; }
+      .tl-body::before { left: -36px; }
     }
     @media (max-width: 760px) {
       .wrap { width: 92%; }
       .hero { padding-top: 30px; }
       .hero h1 { font-size: 30px; }
-      .tag-groups, .cards, .contact-grid { grid-template-columns: 1fr; }
+      .tag-groups, .cards, .contact-grid, .mini-grid { grid-template-columns: 1fr; }
       .panel { padding: 26px 22px; }
       .topbar nav a { margin-left: 14px; }
+      .timeline { padding-left: 0; }
+      .timeline::before { display: none; }
+      .tl-item { grid-template-columns: 1fr; gap: 8px; margin-bottom: 18px; }
+      .tl-date { text-align: left; padding-top: 0; }
+      .tl-body::before { display: none; }
     }
   </style>
 </head>
@@ -184,7 +247,8 @@ layout: false
       <a class="brand" href="/">ShippingYan</a>
       <nav>
         <a href="/blog/">博客</a>
-        <a href="/about/">关于</a>
+        <a href="#experience">经历</a>
+        <a href="#works">作品</a>
         <a href="/gallery/">摄影</a>
         <a href="/blog/atom.xml">RSS</a>
       </nav>
@@ -193,22 +257,23 @@ layout: false
     <!-- Hero -->
     <section class="hero">
       <div>
-        <span class="eyebrow">NOTES · CODE · LIFE · PHOTO</span>
+        <span class="eyebrow">TEACHING · DATA · TOOLS</span>
         <h1>你好，我是 ShippingYan</h1>
-        <p class="tagline">记录学习、生活与代码</p>
+        <p class="tagline">在国际高中教数学与信息技术，把课堂上的重复劳动做成工具</p>
         <p class="bio">
-          这里是我的个人主页。下方博客收录课程笔记、技术分享、日常随笔与摄影片段，
-          把日常的积累慢慢整理成可以回看的记录。
+          白天用全英文教材和双语讲解把数学讲清楚，晚上写课件、做小工具、整理复盘。
+          本科读智能科学与技术，做过遥感深度学习，也在 AI 数据项目里跑过交付。
+          这里放着我的经历、课堂作品和一些随手记录。
         </p>
         <div class="role-tags">
-          <span>学习笔记</span>
-          <span>技术分享</span>
-          <span>日常随笔</span>
-          <span>摄影记录</span>
+          <span>国际课程双语教学</span>
+          <span>IGCSE 数学</span>
+          <span>数据与算法</span>
+          <span>教学工具开发</span>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="/blog/">进入博客 →</a>
-          <a class="btn btn-ghost" href="/about/">关于我</a>
+          <a class="btn btn-ghost" href="#experience">看我的经历</a>
         </div>
       </div>
       <aside class="hero-card">
@@ -216,9 +281,10 @@ layout: false
         <h3>ShippingYan</h3>
         <p class="sub">越努力，越幸运</p>
         <div class="chips">
-          <div class="chip"><b>方向</b><span>数学 · 计算机 · 编程</span></div>
-          <div class="chip"><b>记录</b><span>笔记 · 随笔 · 摄影</span></div>
-          <div class="chip"><b>状态</b><span>持续更新中</span></div>
+          <div class="chip"><b>现职</b><span>国际数学 · 信息技术教师</span></div>
+          <div class="chip"><b>任教</b><span>OTHM Foundation · 全英文教材</span></div>
+          <div class="chip"><b>方向</b><span>双语教学 · 数据与 AI</span></div>
+          <div class="chip"><b>坐标</b><span>广东佛山</span></div>
         </div>
       </aside>
     </section>
@@ -231,50 +297,226 @@ layout: false
         <span class="sec-meta">// BIO</span>
       </div>
       <div class="panel">
-        <h3>在学习与实践中，留下清晰的痕迹</h3>
+        <h3>把复杂的事情拆开，再一件件做对</h3>
         <p>
-          我主要整理课程学习笔记与编程实践，也会记录生活中的随想与随手拍。
-          这里的内容按分类与标签归档，方便以后回溯，也希望能给同样在学习的人一点参考。
+          我在国际高中任教，承担 OTHM（Ofqual 认证）Foundation 阶段的数学与信息技术两门课程，
+          用全英文教材、中英双语授课。课程设计、备课、授课、论文与作业指导、评价反馈，都由我一个人跑完整条流程。
         </p>
         <p>
-          后续会逐步补充真实的个人介绍、擅长方向与联系方式，当前页面为占位内容。
+          教得越久越确信：卡住学生的往往不是智商，而是术语没对上、步骤没拆开。
+          所以我习惯把知识拆成可操作的步骤，把重复的活儿做成模板和工具——双语课件体系、
+          分阶段写作手册、可以离线跑的互动课件，还有机房用的零依赖小软件。
+        </p>
+        <p>
+          课堂之外，我做过遥感与深度学习的研究，也在 AI 数据公司做过项目交付。
+          这两段经历给我的不是标签，而是一套习惯：先定义问题，再谈方法；先保证交付，再谈漂亮。
         </p>
       </div>
     </section>
 
-    <!-- 02 兴趣与方向 -->
-    <section class="block" id="interests">
+    <!-- 02 经历 -->
+    <section class="block" id="experience">
       <div class="sec-head">
         <span class="sec-no">02</span>
-        <h2 class="sec-title">兴趣与方向</h2>
+        <h2 class="sec-title">经历</h2>
+        <span class="sec-meta">// EXPERIENCE</span>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">2026.09 — 至今</div>
+          <div class="tl-body">
+            <div class="tl-org">广东思尧学校</div>
+            <div class="tl-role">国际数学、信息技术教师</div>
+            <ul>
+              <li>承担 OTHM Foundation 阶段数学与信息技术两门课程，全英文教材、中英双语授课</li>
+              <li>独立完成课程设计、备课、授课、论文与作业指导、评价反馈全流程</li>
+              <li>对标 Cambridge IGCSE Mathematics 0580 重组教材，形成可直接讲授的双语课件与配套练习</li>
+              <li>依据 OTHM Specification 与 Marking Sheet 逐项核对学习成果，把修改意见落到可执行的下一步</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2026.03 — 2026.06</div>
+          <div class="tl-body">
+            <div class="tl-org">MAXD</div>
+            <div class="tl-role">AI 数据项目经理（实习）</div>
+            <ul>
+              <li>对接 OPPO、华为、小米、阿里、蚂蚁集团、百度等头部 AI 企业，跑通需求对接、评估报价、资源排期、执行到交付的全流程</li>
+              <li>用 WBS、甘特图、风险登记册与变更控制管理多项目并行；所负责项目按期交付率 100%，质量验收合格率稳定在 98% 以上</li>
+              <li>理解大模型预训练、SFT、RLHF 各阶段的数据要求，以及具身智能机器人操作与多模态传感器数据的采集规范</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2026.03</div>
+          <div class="tl-body">
+            <div class="tl-org">北京猿力未来科技有限公司</div>
+            <div class="tl-role">AI 数据运营</div>
+            <ul>
+              <li>负责众包标注项目的质检、培训答疑与规范迭代，建立多层抽检机制降低返工</li>
+              <li>按项目方反馈动态更新标注规范文档，把模糊规则改成可判定的条目</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2026.01 — 2026.02</div>
+          <div class="tl-body">
+            <div class="tl-org">武汉热热数据科技有限公司</div>
+            <div class="tl-role">AI 数据项目助理（管培生）</div>
+            <ul>
+              <li>采集与整理视觉语言模型的对话数据，覆盖多样化问题与场景，支撑模型评估与优化</li>
+              <li>跟进标注进度、统计任务完成情况，通过数据核查发现并反馈漏采与错标</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2022.07 — 2022.08</div>
+          <div class="tl-body">
+            <div class="tl-org">县科技与工业信息化局</div>
+            <div class="tl-role">科技创新组成员</div>
+            <ul>
+              <li>拟写并审查科创红头文件，走访科技创新企业，协助科创资金申请与项目申报</li>
+              <li>整理企业资料，撰写工作报表并作汇报总结</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2022.09 — 2024.12</div>
+          <div class="tl-body">
+            <div class="tl-org">中国地质大学（武汉）</div>
+            <div class="tl-role">图书管理员 · 食堂管理委员 · 心理咨询助理</div>
+            <ul>
+              <li>图书馆：负责图书期刊荐购、上架与整理，撰写知识推文并参与讲座宣发</li>
+              <li>食堂：监督卫生条件、处理紧急情况、收集学生意见并作汇报</li>
+              <li>心理咨询中心：管理线上咨询系统，参与心理普查与咨询预约</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">EDU</div>
+          <div class="tl-body">
+            <div class="tl-org">中国地质大学（武汉）</div>
+            <div class="tl-role">智能科学与技术 · 工学学士</div>
+            <ul>
+              <li>主修：数据挖掘导论、时空大数据分析及应用、计算机视觉、多元统计分析、机器学习</li>
+              <li>辅修：数字媒体艺术——信息架构与交互设计、编排设计、服务设计、用户界面设计</li>
+              <li>另修读研究生院课程：随机过程、矩阵分析</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sub-title">科研与项目</div>
+      <div class="mini-grid">
+        <div class="mini">
+          <div class="m-date">2023.03 — 2023.11</div>
+          <h4>青藏高原雪深降尺度</h4>
+          <p>整合 MODIS 地表温度、ERA5 与 GLDAS 再分析、MOD10A1 积雪指数与 DEM 多源数据，以 U-Net 为骨干嵌入非局部增强与通道注意力构建 DEU-Net，20%–80% 缺失率下 MAE 1.334K、RMSE 1.750K。</p>
+        </div>
+        <div class="mini">
+          <div class="m-date">2023.05 — 2024.03</div>
+          <h4>南极冰盖融雪与藻类相关性</h4>
+          <p>在中国科学院参与，从遥感影像与站点数据中提取冻融、藻类与地表温度指标，完成时空统计与相关性分析并独立撰写分析章节，论文已发表。</p>
+        </div>
+        <div class="mini">
+          <div class="m-date">2024.01 — 2024.06</div>
+          <h4>格陵兰岛冰雪表面温度重建</h4>
+          <p>毕业设计。针对 MODIS 云覆盖导致的大面积缺失，设计多源融合的 DEU-Net 重建模型，用 L2 与 SSIM 复合损失优化，生成时空连续的温度数据集。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 教学与作品 -->
+    <section class="block" id="works">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 class="sec-title">教学与作品</h2>
+        <span class="sec-meta">// WORKS</span>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">📘</div>
+          <h3>双语课件体系</h3>
+          <p>对标 Cambridge IGCSE Mathematics 0580 的章节与考纲重组教材，按固定模板生产，章节首页、图表位与字号层级预先定型。</p>
+          <span class="note">新增章节只替换内容</span>
+        </div>
+        <div class="card">
+          <div class="icon">✍️</div>
+          <h3>分阶段写作手册</h3>
+          <p>把选题、结构、论证与个人特色拆成可操作步骤，配中英术语表、常见问题对照与论文式空模板。</p>
+          <span class="note">面向论文与长作业指导</span>
+        </div>
+        <div class="card">
+          <div class="icon">🧩</div>
+          <h3>双语习题答案册</h3>
+          <p>双语题干、直接答案与双语解题过程三栏对照，统一批改口径，也方便学生自己对照检查。</p>
+          <span class="note">分阶段配套</span>
+        </div>
+        <div class="card">
+          <div class="icon">🖥️</div>
+          <h3>离线互动课件</h3>
+          <p>单文件 HTML 实现可离线运行的交互式课件，支持模块切换与课堂演示，机房断网也能用。</p>
+          <span class="note">不依赖服务器</span>
+        </div>
+        <div class="card">
+          <div class="icon">⌨️</div>
+          <h3>机房打字比赛工具</h3>
+          <p>用 C# 写的零依赖单文件 exe，双击即用；内置中文、英文、中英混合、全字符、精准度五条赛道与分批上场方案。</p>
+          <span class="note">机房无需装 Python</span>
+        </div>
+        <div class="card">
+          <div class="icon">📑</div>
+          <h3>WPS 双语讲义</h3>
+          <p>按表格基础、数字格式、条件格式、排序筛选分阶段组织，每阶段配讲义、可动手素材、综合卷与批改标准。</p>
+          <span class="note">讲—练—评成套</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 方向与技能 -->
+    <section class="block" id="interests">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2 class="sec-title">方向与技能</h2>
         <span class="sec-meta">// TAGS</span>
       </div>
       <div class="tag-groups">
         <div class="tag-group">
-          <h4>学习笔记</h4>
+          <h4>教学方向</h4>
           <div class="tag-list">
-            <span>数学基础</span><span>计算机基础</span><span>概念整理</span>
+            <span>IGCSE 数学 0580</span><span>OTHM Foundation</span><span>双语授课</span>
+            <span>课程设计</span><span>论文与作业指导</span><span>评分与反馈</span>
           </div>
         </div>
         <div class="tag-group">
-          <h4>技术分享</h4>
+          <h4>数据与算法</h4>
           <div class="tag-list">
-            <span>编程实践</span><span>工具使用</span><span>代码笔记</span>
+            <span>Python</span><span>PyTorch</span><span>LightGBM</span>
+            <span>Pandas</span><span>遥感与深度学习</span><span>数据项目管理</span>
           </div>
         </div>
         <div class="tag-group">
-          <h4>生活与摄影</h4>
+          <h4>工具与设计</h4>
           <div class="tag-list">
-            <span>日常随笔</span><span>随手拍</span><span>旅行记录</span>
+            <span>C#</span><span>HTML / CSS</span><span>Figma</span>
+            <span>WPS · 飞书</span><span>教学自动化</span><span>排版与视觉</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 内容归档 -->
+    <!-- 05 内容归档 -->
     <section class="block" id="archive">
       <div class="sec-head">
-        <span class="sec-no">03</span>
+        <span class="sec-no">05</span>
         <h2 class="sec-title">内容归档</h2>
         <span class="sec-meta">// ARCHIVE</span>
       </div>
@@ -282,44 +524,25 @@ layout: false
         <a class="card" href="/blog/">
           <div class="icon">📝</div>
           <h3>博客文章</h3>
-          <p>按时间浏览全部最新文章。</p>
+          <p>按时间浏览全部最新文章，记录教学、技术与生活。</p>
         </a>
         <a class="card" href="/categories/">
           <div class="icon">🗂️</div>
           <h3>内容分类</h3>
           <p>随笔、笔记、技术、摄影分栏整理。</p>
         </a>
-        <a class="card" href="/archives/">
-          <div class="icon">🗓️</div>
-          <h3>历史归档</h3>
-          <p>按年月回看所有历史记录。</p>
+        <a class="card" href="/gallery/">
+          <div class="icon">📷</div>
+          <h3>摄影集</h3>
+          <p>旅行、日常与随手拍的片段。</p>
         </a>
       </div>
     </section>
 
-    <!-- 04 摄影集 -->
-    <section class="block" id="gallery">
-      <div class="sec-head">
-        <span class="sec-no">04</span>
-        <h2 class="sec-title">摄影集</h2>
-        <span class="sec-meta">// LENS</span>
-      </div>
-      <div class="panel">
-        <h3>用镜头记录日常与风景</h3>
-        <p>
-          摄影集页面后续会放置照片墙，收录旅行、日常与随手拍作品。
-          当前为占位入口，可先进入相册页查看结构。
-        </p>
-        <div class="actions" style="margin-top:16px;">
-          <a class="btn btn-ghost" href="/gallery/">进入相册 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 联系方式 -->
+    <!-- 06 联系方式 -->
     <section class="block" id="contact">
       <div class="sec-head">
-        <span class="sec-no">05</span>
+        <span class="sec-no">06</span>
         <h2 class="sec-title">联系方式</h2>
         <span class="sec-meta">// CONTACT</span>
       </div>
