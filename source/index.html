@@ -184,9 +184,21 @@ layout: false
     }
     a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--leaf); }
     .card .icon { font-size: 22px; margin-bottom: 12px; }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card h3 { font-size: 17px; margin-bottom: 10px; }
     .card p { color: var(--ink-dim); font-size: 14px; }
     .card .note { display: block; margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); }
+    .cards.wide { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+    .codes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+    .codes b {
+      font-size: 12px; font-weight: 500; color: var(--ink-faint);
+      margin-right: 2px; margin-left: 4px;
+    }
+    .codes b:first-child { margin-left: 0; }
+    .codes span {
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+      background: var(--primary-soft); color: var(--primary-deep);
+      padding: 3px 8px; border-radius: 6px; letter-spacing: .3px;
+    }
 
     .tag-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
     .tag-group {
@@ -266,7 +278,7 @@ layout: false
         </p>
         <div class="role-tags">
           <span>国际课程双语教学</span>
-          <span>IGCSE 数学</span>
+          <span>IGCSE 数学 · 计算机</span>
           <span>Agent 开发</span>
           <span>教学工具开发</span>
         </div>
@@ -440,28 +452,44 @@ layout: false
         <h2 class="sec-title">教学与作品</h2>
         <span class="sec-meta">// WORKS</span>
       </div>
-      <div class="cards">
+      <div class="cards wide">
         <div class="card">
           <div class="icon">📘</div>
-          <h3>IGCSE 数学（0580）</h3>
-          <p>对标 Cambridge IGCSE Mathematics 0580 的章节与考纲重组教材，双语课件、配套练习与答案册成套生产；按固定模板出件，章节首页、图表位与字号层级预先定型。</p>
+          <h3>IGCSE 数学 · 计算机</h3>
+          <div class="codes">
+            <b>数学</b><span>0580</span><span>0980</span><span>0606</span>
+            <b>计算机</b><span>0478</span><span>0984</span><span>0417</span>
+          </div>
+          <p>对标 Cambridge IGCSE 数学 0580／0980 与计算机 0478／0984 的章节与考纲重组教材，双语课件、配套练习与答案册成套生产；ICT 0417 覆盖数字化素养与办公软件模块。</p>
           <span class="note">课堂在用 · 新增章节只替换内容</span>
         </div>
         <div class="card">
           <div class="icon">🎓</div>
-          <h3>IBDP 数学（AA / AI）</h3>
-          <p>梳理 SL 与 HL 的知识结构与考纲要求，把 IA 的五条评价准则拆成学生可自评的清单，配套 EE 选题与写作规范讲义。</p>
+          <h3>IBDP 数学 · 计算机</h3>
+          <div class="codes">
+            <b>数学</b><span>AA SL</span><span>AA HL</span><span>AI SL</span><span>AI HL</span>
+            <b>计算机</b><span>CS SL</span><span>CS HL</span>
+          </div>
+          <p>梳理数学四个层级与计算机 SL／HL 的知识结构与考纲要求，把 IA 的五条评价准则拆成学生可自评的清单，配套 EE 选题与写作规范讲义；计算机侧对应编程与计算思维的项目指导。</p>
           <span class="note">讲义建设中</span>
         </div>
         <div class="card">
           <div class="icon">📗</div>
-          <h3>A-Level 数学</h3>
-          <p>按 Pure Mathematics 与 Statistics 模块整理双语讲义与例题，重点处理从 IGCSE 到 A-Level 的知识断层与符号规范。</p>
+          <h3>A-Level 数学 · 计算机</h3>
+          <div class="codes">
+            <b>数学</b><span>9709</span><span>9231</span>
+            <b>计算机</b><span>9618</span><span>9626</span>
+          </div>
+          <p>按 Pure、Statistics、Mechanics 与进阶数学的分卷结构整理双语讲义与例题，计算机覆盖 9618 的四张试卷与 9626 的实操模块，重点处理从 IGCSE 到 A-Level 的知识断层与符号规范。</p>
           <span class="note">讲义建设中</span>
         </div>
         <div class="card">
           <div class="icon">📑</div>
-          <h3>OTHM Foundation</h3>
+          <h3>OTHM Foundation 数学 · 计算机</h3>
+          <div class="codes">
+            <b>数学</b><span>Foundation Mathematics</span>
+            <b>计算机</b><span>Foundation Computing</span>
+          </div>
           <p>数学与信息技术两门课的双语教学，从课程设计、备课到论文与作业批改、评价反馈一人跑完；依据 Specification 与 Marking Sheet 逐条核对学习成果。</p>
           <span class="note">已落地 · 正在授课</span>
         </div>
@@ -491,8 +519,8 @@ layout: false
         <div class="tag-group">
           <h4>教学方向</h4>
           <div class="tag-list">
-            <span>IGCSE 数学 0580</span><span>IBDP 数学 AA / AI</span><span>A-Level 数学</span>
-            <span>OTHM Foundation</span><span>双语授课</span><span>IA · EE 指导</span>
+            <span>IGCSE 数学 · 计算机</span><span>IBDP 数学 · CS</span><span>A-Level 数学 · CS</span>
+            <span>OTHM 数学 · 计算机</span><span>双语授课</span><span>IA · EE 指导</span>
             <span>论文批改与反馈</span>
           </div>
         </div>
