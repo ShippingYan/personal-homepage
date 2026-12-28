@@ -41,7 +41,17 @@ layout: false
       background-repeat: no-repeat;
       background-attachment: fixed;
     }
-    .wrap { width: min(1280px, 92%); margin: 0 auto; }
+    .wrap { width: min(1280px, 92%); margin: 0 auto; position: relative; z-index: 1; }
+    /* 左侧晨雾：只压暗背景纹理，保证文字可读，右侧保留照片质感 */
+    .mist {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: linear-gradient(104deg,
+        rgba(247, 251, 249, 0.9) 0%,
+        rgba(247, 251, 249, 0.72) 24%,
+        rgba(247, 251, 249, 0.4) 40%,
+        rgba(247, 251, 249, 0.12) 52%,
+        rgba(247, 251, 249, 0) 60%);
+    }
 
     /* ---------- 顶部 ---------- */
     .topbar {
@@ -230,6 +240,7 @@ layout: false
     footer {
       text-align: center; color: var(--ink-dim); font-size: 13px; padding: 40px 0 28px;
       text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+      position: relative; z-index: 1;
     }
     footer a { color: var(--ink); text-decoration: none; }
 
@@ -258,6 +269,7 @@ layout: false
   </style>
 </head>
 <body>
+  <div class="mist"></div>
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="/">ShippingYan</a>
