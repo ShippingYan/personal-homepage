@@ -127,13 +127,13 @@ layout: false
     /* ---------- 经历时间轴 ---------- */
     .timeline { position: relative; padding-left: 8px; }
     .timeline::before {
-      content: ""; position: absolute; left: 165px; top: 10px; bottom: 46px;
+      content: ""; position: absolute; left: 183px; top: 10px; bottom: 46px;
       width: 2px; background: linear-gradient(to bottom, var(--leaf), rgba(143, 191, 159, 0.15));
     }
-    .tl-item { display: grid; grid-template-columns: 150px 1fr; gap: 44px; margin-bottom: 22px; }
+    .tl-item { display: grid; grid-template-columns: 168px 1fr; gap: 60px; margin-bottom: 22px; }
     .tl-date {
-      font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--primary-deep);
-      text-align: right; padding-top: 20px; letter-spacing: .5px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--primary-deep);
+      text-align: right; padding-top: 20px; letter-spacing: .3px; white-space: nowrap;
       text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
     }
     .tl-body {
@@ -222,9 +222,9 @@ layout: false
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; gap: 32px; }
       .tag-groups, .cards, .mini-grid { grid-template-columns: 1fr 1fr; }
-      .timeline::before { left: 108px; }
+      .timeline::before { left: 90px; }
       .tl-item { grid-template-columns: 94px 1fr; gap: 30px; }
-      .tl-body::before { left: -36px; }
+      .tl-body::before { left: -34px; }
     }
     @media (max-width: 760px) {
       .wrap { width: 92%; }
